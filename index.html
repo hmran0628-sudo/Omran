@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMRAN QUIZ | منصة عمران حسن</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#687386;--blue:#315ee8;--line:#e6eaf2;--green:#159568;--red:#d84c59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#101d3d,#244db8);color:#fff;padding:26px 18px 34px}
+.wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:#244db8;display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:25px;margin:0}.sub{color:#d9e3ff;margin-top:5px;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}nav button{border:1px solid #ffffff55;background:#ffffff15;color:#fff;padding:10px 15px;border-radius:11px;cursor:pointer}
+nav button.active{background:#fff;color:#244db8;font-weight:bold}
+main{max-width:980px;margin:-15px auto 40px;padding:0 14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:0 7px 24px #1b2a4a0a}
+h2{font-size:19px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:17px}
+.subject{border:1px solid var(--line);border-radius:15px;padding:16px;text-align:right;background:#fff;cursor:pointer;transition:.15s}
+.subject:hover{border-color:var(--blue);transform:translateY(-2px)}.emoji{font-size:25px}.subject strong{display:block;margin:9px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.stat{background:#f6f8ff;border-radius:13px;padding:13px;text-align:center}.stat b{display:block;font-size:22px;color:var(--blue)}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff;color:var(--ink);margin:6px 0 12px}
+label{font-size:13px;font-weight:bold}.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 17px;font:inherit;cursor:pointer;font-weight:bold}.btn.secondary{background:#edf1ff;color:#244db8}.btn.danger{background:#fff0f1;color:var(--red)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}
+.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.timer{background:#fff2df;color:#995d00;padding:8px 12px;border-radius:10px;font-weight:bold}
+.option{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fff;padding:13px;border-radius:12px;margin:9px 0;cursor:pointer;font:inherit}
+.option.selected{border-color:var(--blue);background:#f0f4ff}.option.correct{border-color:var(--green);background:#eaf8f2}.option.wrong{border-color:var(--red);background:#fff0f1}
+.progress{height:7px;background:#edf0f6;border-radius:9px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:520px){h1{font-size:21px}.panel{padding:16px}.stats{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">O</div><div><h1>OMRAN QUIZ</h1><div class="sub">منصة عمران حسن التعليمية · Learn • Practice • Succeed</div></div></div>
+  <nav>
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="exam">الاختبارات</button>
+    <button data-tab="manage">إدارة الأسئلة</button>
+    <button data-tab="results">نتائجي</button>
+  </nav>
+</div></header>
+<main>
+<section id="home" class="view">
+ <div class="panel">
+  <h2>أهلاً بك في OMRAN QUIZ 👋</h2>
+  <div class="muted">اختبر معلوماتك، تابع تقدمك، وتدرّب على الأسئلة الوزارية بطريقة سهلة.</div>
+  <div class="stats"><div class="stat"><b id="totalQ">6</b><span class="muted">عدد الأسئلة</span></div><div class="stat"><b id="totalExams">3</b><span class="muted">مواد متاحة</span></div><div class="stat"><b id="bestScore">—</b><span class="muted">أفضل نتيجة</span></div></div>
+ </div>
+ <div class="panel"><h2>اختر المادة</h2><div class="muted">ابدأ اختباراً تجريبياً، ويمكنك إضافة أسئلتك الخاصة من صفحة إدارة الأسئلة.</div><div class="grid" id="subjectGrid"></div></div>
+</section>
+<section id="exam" class="view hidden">
+ <div class="panel" id="examIntro"><h2>الاختبارات</h2><p class="muted">اختر مادة من الصفحة الرئيسية لبدء الاختبار.</p><button class="btn secondary" onclick="showTab('home')">العودة للرئيسية</button></div>
+ <div class="panel hidden" id="quizBox">
+  <div class="qtop"><span id="quizSubject" class="muted"></span><span class="timer" id="timer">10:00</span></div>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="muted" id="qNumber"></div><h2 id="questionText" style="margin-top:12px"></h2>
+  <div id="options"></div>
+  <div class="row" style="justify-content:space-between;margin-top:18px"><button class="btn secondary" id="prevBtn" onclick="move(-1)">السابق</button><button class="btn" id="nextBtn" onclick="move(1)">التالي</button></div>
+ </div>
+ <div class="panel hidden" id="resultBox"></div>
+</section>
+<section id="manage" class="view hidden">
+ <div class="panel"><h2>إضافة سؤال جديد</h2><p class="muted">أضف سؤال اختيار من متعدد وحدد الإجابة الصحيحة. تُحفظ الأسئلة على هذا الجهاز.</p>
+ <label>المادة</label><input id="newSubject" placeholder="مثال: الأحياء">
+ <label>نص السؤال</label><textarea id="newQuestion" rows="3" placeholder="اكتب السؤال هنا"></textarea>
+ <label>الخيار الأول</label><input id="o0" placeholder="الخيار الأول"><label>الخيار الثاني</label><input id="o1" placeholder="الخيار الثاني"><label>الخيار الثالث</label><input id="o2" placeholder="الخيار الثالث"><label>الخيار الرابع</label><input id="o3" placeholder="الخيار الرابع">
+ <label>رقم الإجابة الصحيحة</label><select id="correct"><option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option><option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option></select>
+ <button class="btn" onclick="addQuestion()">حفظ السؤال</button><span id="saveMsg" class="muted" style="margin-right:10px"></span>
+ </div>
+ <div class="panel"><h2>ملاحظات</h2><p class="muted">هذه نسخة أولية تعمل دون تسجيل دخول أو خادم. الأسئلة والنتائج محفوظة محلياً في متصفح الجهاز، ولا تتم مزامنتها بين الأجهزة.</p></div>
+</section>
+<section id="results" class="view hidden"><div class="panel"><h2>نتائجي</h2><div id="history" class="muted">لم تُسجّل نتائج بعد.</div></div></section>
+<footer>OMRAN QUIZ · Created by Student Omran Hassan</footer>
+</main>
+<script>
+const starter=[
+{subject:"الأحياء",q:"ما الوحدة التركيبية والوظيفية الأساسية في الكائن الحي؟",opts:["النسيج","الخلية","العضو","الجهاز"],a:1},
+{subject:"الأحياء",q:"أي عضية مسؤولة بصورة أساسية عن إنتاج الطاقة في الخلية؟",opts:["النواة","الريبوسوم","الميتوكوندريا","جهاز كولجي"],a:2},
+{subject:"الكيمياء",q:"ما الرمز الكيميائي للماء؟",opts:["CO₂","H₂O","O₂","NaCl"],a:1},
+{subject:"الكيمياء",q:"ماذا يُسمّى الرقم الهيدروجيني المتعادل عند الظروف القياسية؟",opts:["3","5","7","10"],a:2},
+{subject:"الفيزياء",q:"ما وحدة قياس القوة في النظام الدولي؟",opts:["الجول","النيوتن","الواط","الأمبير"],a:1},
+{subject:"الفيزياء",q:"أي كمية فيزيائية تساوي المسافة مقسومة على الزمن؟",opts:["السرعة","القوة","الكتلة","الشغل"],a:0}
+];
+let questions=JSON.parse(localStorage.getItem("omranQuestions")||"null")||starter;
+let answers=[],current=0,activeSubject="",seconds=600,tick=null,examQuestions=[];
+const subjects=[["الأحياء","🧬"],["الكيمياء","⚗️"],["الفيزياء","⚡"],["اللغة الإنجليزية","📘"],["الرياضيات","📐"],["أسئلة متنوعة","🎯"]];
+function save(){localStorage.setItem("omranQuestions",JSON.stringify(questions));}
+function renderHome(){
+ document.getElementById("subjectGrid").innerHTML=subjects.map(([s,e])=>`<button class="subject" onclick="startExam('${s}')"><span class="emoji">${e}</span><strong>${s}</strong><span class="muted">${questions.filter(q=>s==="أسئلة متنوعة"||q.subject===s).length} سؤال متاح</span></button>`).join("");
+ document.getElementById("totalQ").textContent=questions.length;document.getElementById("totalExams").textContent=new Set(questions.map(q=>q.subject)).size;
+ let h=JSON.parse(localStorage.getItem("omranHistory")||"[]");document.getElementById("bestScore").textContent=h.length?Math.max(...h.map(x=>x.score))+"%":"—";
+}
+function showTab(id){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="results")renderHistory();}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function startExam(s){
+ activeSubject=s;examQuestions=questions.filter(q=>s==="أسئلة متنوعة"||q.subject===s);if(!examQuestions.length){alert("لا توجد أسئلة لهذه المادة حالياً. أضف أسئلة من صفحة إدارة الأسئلة.");showTab("manage");return;}
+ examQuestions=[...examQuestions].sort(()=>Math.random()-.5);answers=Array(examQuestions.length).fill(null);current=0;seconds=600;
+ document.getElementById("examIntro").classList.add("hidden");document.getElementById("resultBox").classList.add("hidden");document.getElementById("quizBox").classList.remove("hidden");document.getElementById("quizSubject").textContent=s;
+ showTab("exam");renderQuestion();clearInterval(tick);tick=setInterval(()=>{seconds--;document.getElementById("timer").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");if(seconds<=0)finishExam();},1000);
+}
+function renderQuestion(){
+ let q=examQuestions[current];document.getElementById("qNumber").textContent=`السؤال ${current+1} من ${examQuestions.length}`;document.getElementById("questionText").textContent=q.q;document.getElementById("progress").style.width=((current+1)/examQuestions.length*100)+"%";
+ document.getElementById("options").innerHTML=q.opts.map((o,i)=>`<button class="option ${answers[current]===i?"selected":""}" onclick="choose(${i})">${["أ","ب","ج","د"][i]}. ${o}</button>`).join("");
+ document.getElementById("prevBtn").disabled=current===0;document.getElementById("nextBtn").textContent=current===examQuestions.length-1?"إنهاء الاختبار":"التالي";
+}
+function choose(i){answers[current]=i;renderQuestion()}
+function move(d){if(d===1&&current===examQuestions.length-1){finishExam();return;}current=Math.max(0,Math.min(examQuestions.length-1,current+d));renderQuestion();}
+function finishExam(){
+ clearInterval(tick);let score=examQuestions.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0),pct=Math.round(score/examQuestions.length*100);
+ let h=JSON.parse(localStorage.getItem("omranHistory")||"[]");h.unshift({subject:activeSubject,score:pct,correct:score,total:examQuestions.length,date:new Date().toLocaleDateString("ar-IQ")});localStorage.setItem("omranHistory",JSON.stringify(h.slice(0,30)));
+ document.getElementById("quizBox").classList.add("hidden");let box=document.getElementById("resultBox");box.classList.remove("hidden");box.innerHTML=`<h2>انتهى الاختبار 🎉</h2><div class="stats"><div class="stat"><b>${pct}%</b><span class="muted">النتيجة</span></div><div class="stat"><b>${score}</b><span class="muted">إجابات صحيحة</span></div><div class="stat"><b>${examQuestions.length-score}</b><span class="muted">إجابات خاطئة</span></div></div><h3 style="margin-top:22px">مراجعة الإجابات</h3>${examQuestions.map((q,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${i+1}. ${q.q}</b><p class="muted">إجابتك: ${answers[i]===null?"لم تجب":q.opts[answers[i]]}</p><p style="color:var(--green);font-size:13px">الإجابة الصحيحة: ${q.opts[q.a]}</p></div>`).join("")}<button class="btn" style="margin-top:16px" onclick="showTab('home');document.getElementById('examIntro').classList.remove('hidden')">العودة للرئيسية</button>`;
+ renderHome();
+}
+function addQuestion(){
+ let s=document.getElementById("newSubject").value.trim(),q=document.getElementById("newQuestion").value.trim(),opts=[0,1,2,3].map(i=>document.getElementById("o"+i).value.trim()),a=Number(document.getElementById("correct").value);
+ if(!s||!q||opts.some(x=>!x)){document.getElementById("saveMsg").textContent="يرجى ملء جميع الحقول.";return;}
+ questions.push({subject:s,q,opts,a});save();renderHome();document.getElementById("saveMsg").textContent="تم حفظ السؤال بنجاح ✓";
+ ["newSubject","newQuestion","o0","o1","o2","o3"].forEach(id=>document.getElementById(id).value="");
+}
+function renderHistory(){let h=JSON.parse(localStorage.getItem("omranHistory")||"[]");document.getElementById("history").innerHTML=h.length?h.map(x=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${x.subject}</b> — ${x.score}% <span class="muted">(${x.correct}/${x.total}) · ${x.date}</span></div>`).join(""):"لم تُسجّل نتائج بعد.";}
+renderHome();
+</script>
+</body></html>
